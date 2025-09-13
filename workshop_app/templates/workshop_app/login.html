@@ -1,0 +1,180 @@
+{% extends 'workshop_app/base.html' %}
+{% load static %}
+
+
+{% block title %}
+    Login
+{% endblock %}
+
+{% block content %}
+{% with show_particles=True %}
+
+<div class="container-fluid py-5">
+    <div class="row justify-content-center align-items-center">
+
+        <!-- LEFT SECTION -->
+        <div class="col-lg-7 text-center text-lg-left px-5">
+            <h1 class="display-4 font-weight-bold mb-4">FOSSEE Workshop</h1>
+            
+            <!--  Icons  -->
+            <div class="d-flex justify-content-center justify-content-lg-start flex-wrap mb-5">
+                <img src="{% static 'workshop_app/img/python_logo.png' %}" alt="Python" class="m-2" height="80">
+                <img src="{% static 'workshop_app/img/Scilab_logo.png' %}" alt="Scilab" class="m-2" height="80">
+                <img src="{% static 'workshop_app/img/iitb_logo.png' %}" alt="ITIB" class="m-2" height="80">
+                <img src="{% static 'workshop_app/img/fossee_logo.png' %}" alt="FOSSEE" class="m-2" height="80">
+            </div>
+
+            <div class="row text-center text-lg-left">
+                <div class="stat-cards">
+                    <div class="card reveal">
+                        <div class="tag"><img src="{% static 'workshop_app/img/list.png' %}" alt="Course List" height="40" width="40"> Course List</div>
+                        <div class="big">50+</div>
+                        <div class="ring" aria-hidden="true"></div>
+                    </div>
+                    <div class="card reveal">
+                        <div class="tag"><img src="{% static 'workshop_app/img/part.png' %}" alt="Participate" height="40"> Participate</div>
+                        <div class="big">2000+</div>
+                        <div class="ring" aria-hidden="true"></div>
+                    </div>
+                    <div class="card reveal">
+                        <div class="tag"><img src="{% static 'workshop_app/img/bnft.png' %}" alt="Benefits" height="40"> Benefits</div>
+                        <div class="big">2000+ Students</div>
+                        <div class="ring" aria-hidden="true"></div>
+                    </div>
+                    <div class="card reveal">
+                        <div class="tag"><img src="{% static 'workshop_app/img/faq.png' %}" alt="FAQ" height="40"> FAQ</div>
+                        <div class="big">Include</div>
+                        <div class="ring" aria-hidden="true"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Right Section (Login sec) -->
+        <div class="col-lg-5 col-md-10 col-sm-12">
+            <div class="card shadow-lg border-0 rounded-lg p-4 ">
+                    <div class="card-body glass">
+                        <form class="px-3 py-3 " method="post" novalidate>
+                        {% csrf_token %}
+                        {% if form.errors %}
+                            {% for field in form %}
+                                {% for error in field.errors %}
+                                    <div class="alert alert-dismissible alert-danger">
+                                        <button type="button" class="close" data-dismiss="alert">
+                                            <i class="fa fa-close"></i>
+                                        </button>
+                                        <strong>{{ error|escape }}</strong>
+                                    </div>
+                                {% endfor %}
+                            {% endfor %}
+                            {% for error in form.non_field_errors %}
+                                <div class="alert alert-dismissible alert-danger">
+                                    <button type="button" class="close" data-dismiss="alert">
+                                        <i class="fa fa-close"></i>
+                                    </button>
+                                    <strong>{{ error|escape }}</strong>
+                                </div>
+                            {% endfor %}
+                        {% endif %}
+                        <h1 class="fw-bold mb-5"> Login </h1>
+                        <div class="form-group">
+                          <label for="id_username">Username</label>
+                          {{ form.username }}
+                        </div>
+                        <div class="form-group">
+                          <label for="id_password">Password</label>
+                          {{ form.password }}
+                        </div>
+                        <button type="submit" class="btn btn-primary">Sign in</button>
+                        </form>
+                        <div class="dropdown-divider"></div>
+                        <a class="dropdown-item" href="{% url 'workshop_app:register' %}">New around here? Sign up</a>
+                        <a class="dropdown-item" href="{% url 'password_reset' %}">Forgot password?</a>
+                    </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- FOOTER -->
+<footer class="bg-dark text-white text-center py-3 mt-4">
+    <div class="row">
+            <div class="col-md-4">© 2025 FOSSEE Workshop</div>
+            <div class="col-md-4">Related Links: <a href="http://fossee.in" class="text-light">fossee.in</a></div>
+            <div class="col-md-4">
+                <div class="container">
+                    <h2 class="fw-bold mb-4">Contact Us</h2>
+                    <p class="fw-bold mb-2">FOSSEE,IIT Bombay Mumbai, India </p>
+                    <p class="mb-2"><i class="fa fa-envelope"></i> fossee@iitb.ac.in</p>
+                    <p class="mb-2"><i class="fa fa-phone"></i> +91 22 2576 4133</p>
+                    <p><i class="fa fa-map-marker"></i> IIT Bombay, Mumbai, India</p>
+                </div>
+            </div>
+    </div>
+ </div>
+</footer>
+
+{% endwith %}
+{% endblock %}
+
+
+
+
+
+
+{% comment %} {% extends 'workshop_app/base.html' %}
+
+{% block title %}
+    Login
+{% endblock %}
+
+{% block content %}
+{% with show_particles=True %}
+    <div class="container">
+        <div class="row justify-content-center ">
+            <div class="col-md-6 col-md-offset-6">
+                <div class="card glass">
+                    <div class="card-body glass">
+                        <form class="px-3 py-3 " method="post">
+                        {% csrf_token %}
+                        {% if form.errors %}
+                            {% for field in form %}
+                                {% for error in field.errors %}
+                                    <div class="alert alert-dismissible alert-danger">
+                                        <button type="button" class="close" data-dismiss="alert">
+                                            <i class="fa fa-close"></i>
+                                        </button>
+                                        <strong>{{ error|escape }}</strong>
+                                    </div>
+                                {% endfor %}
+                            {% endfor %}
+                            {% for error in form.non_field_errors %}
+                                <div class="alert alert-dismissible alert-danger">
+                                    <button type="button" class="close" data-dismiss="alert">
+                                        <i class="fa fa-close"></i>
+                                    </button>
+                                    <strong>{{ error|escape }}</strong>
+                                </div>
+                            {% endfor %}
+                        {% endif %}
+                        <div class="form-group ">
+                          <label for="id_username">Username</label>
+                          {{ form.username }}
+                        </div>
+                        <div class="form-group">
+                          <label for="id_password">Password</label>
+                          {{ form.password }}
+                        </div>
+                        <button type="submit" class="btn btn-primary">Sign in</button>
+                        </form>
+                        <div class="dropdown-divider"></div>
+                        <a class="dropdown-item" href="{% url 'workshop_app:register' %}">New around here? Sign up</a>
+                        <a class="dropdown-item" href="{% url 'password_reset' %}">Forgot password?</a>
+                    </div>
+                </div>  
+            </div>
+        </div>
+    </div>
+{% endwith %}
+{% endblock %} {% endcomment %}
+
